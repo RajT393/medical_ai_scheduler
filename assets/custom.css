@@ -1,0 +1,110 @@
+/* assets/custom.css */
+/* Global switches for dark/light */
+:root[data-theme-mode="dark"] {
+  --bg: #0f1216;
+  --panel: #141820;
+  --panel-2: #0f141c;
+  --text: #e8eef7;
+  --muted: #9fb1c7;
+  --brand1: #4b7cfb;   /* RagaAI-ish blue */
+  --brand2: #7a5cff;   /* violet blend */
+  --accent: #ff7a3d;   /* warm CTA */
+  --glass: rgba(20,24,32,0.55);
+  --shadow: 0 8px 30px rgba(0,0,0,0.45);
+}
+:root[data-theme-mode="light"] {
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --panel-2: #f1f3f8;
+  --text: #0f1115;
+  --muted: #536176;
+  --brand1: #3d6df9;
+  --brand2: #6b4cff;
+  --accent: #ff6a2d;
+  --glass: rgba(255,255,255,0.65);
+  --shadow: 0 10px 40px rgba(0,0,0,0.08);
+}
+
+body, html, .gradio-container {
+  background: radial-gradient(1200px 600px at 20% -10%, rgba(83,123,255,0.12), transparent 40%),
+              radial-gradient(1200px 600px at 90% 10%, rgba(122,92,255,0.12), transparent 40%),
+              var(--bg);
+  color: var(--text);
+}
+
+.header {
+  display:flex; align-items:center; gap:18px;
+  background: linear-gradient(135deg, rgba(75,124,251,0.15), rgba(122,92,255,0.15));
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 16px 20px; border-radius: 16px; margin-bottom: 10px;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+}
+.brand-logo {
+  height:56px; width:auto; border-radius:12px;
+  background: linear-gradient(135deg, var(--brand1), var(--brand2));
+  padding:8px;
+}
+.title h1 { margin:0; font-weight:700; letter-spacing:0.1px; }
+.title p { margin:2px 0 0; color: var(--muted); }
+
+.mode-toggle { margin-left:auto; display:flex; align-items:center; gap:10px; }
+.toggle-label { color: var(--muted); font-size:12px; }
+.toggle-select {
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text);
+  padding:6px 10px; border-radius:10px;
+}
+
+.gr-chatbot {
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.06)!important;
+  box-shadow: var(--shadow);
+  border-radius:16px;
+}
+.gr-chatbot .message.user {
+  background: linear-gradient(135deg, var(--brand1), var(--brand2));
+  color: white;
+  border-radius: 16px;
+}
+.gr-chatbot .message.bot {
+  background: var(--panel-2);
+  border-radius: 16px;
+  color: var(--text);
+}
+
+input, textarea, .gr-textbox textarea {
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 12px !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+}
+
+button.primary, .gr-button-primary {
+  background: linear-gradient(135deg, var(--accent), #ff934d) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 12px 18px !important;
+  box-shadow: 0 6px 18px rgba(255,122,61,0.22);
+}
+
+button.secondary, .gr-button-secondary {
+  background: var(--panel) !important;
+  color: var(--text) !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  border-radius: 12px !important;
+  padding: 12px 18px !important;
+}
+
+.markdown-body table {
+  width:100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+.markdown-body table th,
+.markdown-body table td {
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 6px 8px;
+}
